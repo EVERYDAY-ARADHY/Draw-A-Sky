@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang=""en">
+<head >
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content=" width=device-width, initial-scale=1.0"/>
+    <title> Draw-a-Sky // Draw</title>
+   <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+</head>
+<body>
+
+  <div class="paper-grn" aria-hidden="true"> </div>
+   
+
+
+  <div class="page-wrap">
+
+    <header class="top-bar">
+      <div class="brand">
+        <h1 class="sketch-logo">Draw-a-Sky</h1>
+        <span class="tag-pill">//draw ascii</span>
+      </div>
+
+      <div class="top-actns">
+        <button id="btn-cpy" class="stch-btn">Copy ASCII</button>
+        <button id="btn-svg" class="stch-btn mint">Save as SVG</button>
+        <button id="btn-clr" class="stch-btn red" >Clear</button>
+      </div>
+       </header>
+
+       <!--2 card stuff-->
+
+      <main class="split-grid">
+
+
+        <section class="sktch-card leftone" aria-label="Free Canvas"></section>
+          <div class="card-top">
+            <span class="card-badge">CANVAS</span>
+
+
+            <div clas="bg-opts">
+              <label for="sky-bg">BG:</label>
+              <select id="sky-bg">
+                <option value="#07080a">Black</option>
+                <option value="091d5c">Blue</option>
+                <option value="#141312">Gray</option>
+                <option value="#0e1b15">Pine Ink</option>
+              </select>
+            </div>
+          </div>
+
+
+          <div class="canvs-frame">
+            <canvas id="draw-canvs" width="520" height="410"></canvas> 
+          </div>
+
+          <div class="toolline">
+            <div clas="grp">
+              <button id ="br-crayon" class="stch-mini active">Crayon</button>
+              <button id ="br-chalk" class="stch-mini">Chalk</button>
+              <button id ="br-pencil" class="stch-mini">Pencil</button>
+              <button id ="br-eraser" class="stch-mini">Eraser</button>
+            </div>
+
+            <div class="grp sz-grp">
+
+              <button class="sz-dot" data-sz="5" ><i style="width:5px;height:5px;"></i></button>
+              <button class="sz-dot active" data-sz="12"><i style="width:11px;height:11px;"></i></button>
+              <button class="sz-dot" data-sz="22"><i style="width:17px;height:17px;"></i></button>
+              <button class="sz-dot" data-sz="34"><i style="width:23px;height:23px;"></i></button>
+            </div>
+            <button id="btn-undo" class="stch-mini">Undo</button>
+          </div>
+          </div>
+        </section>
+
+
+        <!--2nd card righone-->
+        <section class="sktch-card rightone" aria-label="ASCII-fied card">
+          <div class="card-top">
+            <span class="card-badge">ASCII-fication</span>
+          <div class="asc-ctrls">
+            <label>Cols <stong id="col-num">72</stong></label>
+          </div>
+      </main>
+  </div>
+
+</html>
