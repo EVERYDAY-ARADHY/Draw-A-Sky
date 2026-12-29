@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang=""en">
+<html lang="en">
 <head >
 
     <meta charset="UTF-8" />
@@ -37,16 +37,16 @@
       <main class="split-grid">
 
 
-        <section class="sktch-card leftone" aria-label="Free Canvas"></section>
+        <section class="sktch-card leftone" aria-label="Free Canvas">
           <div class="card-top">
             <span class="card-badge">CANVAS</span>
 
 
-            <div clas="bg-opts">
+            <div class="bg-opts">
               <label for="sky-bg">BG:</label>
               <select id="sky-bg">
                 <option value="#07080a">Black</option>
-                <option value="091d5c">Blue</option>
+                <option value="#091d5c">Blue</option>
                 <option value="#141312">Gray</option>
                 <option value="#0e1b15">Pine Ink</option>
               </select>
@@ -58,35 +58,64 @@
             <canvas id="draw-canvs" width="520" height="410"></canvas> 
           </div>
 
-          <div class="toolline">
-            <div clas="grp">
-              <button id ="br-crayon" class="stch-mini active">Crayon</button>
-              <button id ="br-chalk" class="stch-mini">Chalk</button>
-              <button id ="br-pencil" class="stch-mini">Pencil</button>
-              <button id ="br-eraser" class="stch-mini">Eraser</button>
-            </div>
 
-            <div class="grp sz-grp">
+<!--colour swatch-->
 
-              <button class="sz-dot" data-sz="5" ><i style="width:5px;height:5px;"></i></button>
-              <button class="sz-dot active" data-sz="12"><i style="width:11px;height:11px;"></i></button>
-              <button class="sz-dot" data-sz="22"><i style="width:17px;height:17px;"></i></button>
-              <button class="sz-dot" data-sz="34"><i style="width:23px;height:23px;"></i></button>
-            </div>
-            <button id="btn-undo" class="stch-mini">Undo</button>
-          </div>
-          </div>
-        </section>
+<div class="clr-line">
+  <div id="cur-clr-swch" class="cur-swch"></div>
+  <div id="clr-list" class="clr-list"></div>
+</div>
 
+<div class="toolline">
+  <div class="grp">
+    <button id="br-crayon" class="stch-mini active">Crayon</button>
+    <button id="br-chalk" class="stch-mini">Chalk</button>
+    <button id="br-pencil" class="stch-mini">Pencil</button>
+    <button id="br-eraser" class="stch-mini">Eraser</button>
+  </div>
 
+  <div class="grp sz-grp">
+
+    <button class="sz-dot" data-sz="5" ><i style="width:5px;height:5px;"></i></button>
+    <button class="sz-dot active" data-sz="12"><i style="width:11px;height:11px;"></i></button>
+    <button class="sz-dot" data-sz="22"><i style="width:17px;height:17px;"></i></button>
+    <button class="sz-dot" data-sz="34"><i style="width:23px;height:23px;"></i></button>
+  </div>
+  <button id="btn-undo" class="stch-mini">Undo</button>
+</div>
+</section>
         <!--2nd card righone-->
         <section class="sktch-card rightone" aria-label="ASCII-fied card">
           <div class="card-top">
             <span class="card-badge">ASCII-fication</span>
           <div class="asc-ctrls">
-            <label>Cols <stong id="col-num">72</stong></label>
+            <label>Cols <strong id="col-num">72</strong>
+            <input id="col-rng" type="range" min="36" max="110" value="72" />
+          </label>
+          <select id="chr-style">
+            <option value=" .:-=+*#%@">Sketchy</option>
+              <option value=" .'`^&quot;,:;Il!i&gt;&lt;~+_-?][}{1)(|\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&amp;8%B@$">Detailed</option>
+              <option value=" ░▒▓█">Blocks</option>
+          </select>
           </div>
-      </main>
+     
   </div>
 
+
+
+          <div class="asc-frame">
+            <pre id="asc-mirror" contenteditable="false" aria-readonly="true" ></pre>
+          </div>
+
+
+
+          <div class="card-btm">
+            <span id="sts-lbl"> Immitates strokes as you drawwww</span>
+          </div>
+          </section>
+          </main>
+        </div>
+
+        <script src="app.js"></script>
+</body>
 </html>
