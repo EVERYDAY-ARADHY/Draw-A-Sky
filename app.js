@@ -17,7 +17,7 @@
  const brPencil = document.getElementById("br-pencil");
  const brEraser = document.getElementById("br-eraser");
  const brChalk = document.getElementById("br-chalk");
- const sxDots = document.getElementById(".sz-dot");
+ const sxDots = document.querySelectorAll(" .sz-dot");
  const btnUndo = document.getElementById("btn-undo");
  const btnClr = document.getElementById("btn-clr");
 
@@ -35,7 +35,7 @@
 
 
 
- const btnCpy = document.getElementById("btn-copy");
+ const btnCpy = document.getElementById("btn-cpy");
  const btnSvg = document.getElementById("btn-svg");
 
  let curBg= skyBgSel.value;
@@ -60,17 +60,16 @@ updAscii();
 
 
 
-
- function pushHist(){if (histStack.length >= 25) 
-histStack.shift();
-histStack.push(ctx.getImageData(0, 0, drawCanvs.width, drawCanvs.height));
-updUndoBtn();
+ function pushHist(){if (histStack.length >= 25) {
+        histStack.shift();
+    }
+    histStack.push(ctx.getImageData(0, 0, drawCanvs.width, drawCanvs.height));
  }
 
     function doUndo(){
-        if (histStack.length) return;
+        if (!histStack.length) return;
         ctx.putImageData(histStack.pop(), 0, 0);
-        usdAscii();
+        updAscii();
     }
 
 
@@ -134,7 +133,8 @@ updUndoBtn();
             curClr = h;
             curClrSwch.style.backgroundColor = h;
            document.querySelectorAll(".clr-chip").forEach((c)=> c.classList.remove("on"));
-           if (actvBrsh=== "eraser") actvBrsh = "crayon";
+          chip.classList.add("on");
+           if (actvBrsh=== "eraser") setBrsh("crayon");
 
         });
 
@@ -170,9 +170,9 @@ updUndoBtn();
     brChalk.addEventListener("click", ()=> setBrsh("chalk"));
 
 
-szDots.forEach(b=>{
+sxDots.forEach(b=>{
     b.addEventListener("click", ()=>{
-        szDots.forEach(x=> x.classList.remove("active"));
+        sxDots.forEach(x=> x.classList.remove("active"));
         b.classList.add("active");
         brshSz = parseInt(b.dataset.sz);
     });
@@ -198,7 +198,7 @@ function getPt(e){
 
 }
 function paintSpot(x,y,clr,rad,mode){
-    ctx.save
+    ctx.save();
 
 
 
@@ -206,7 +206,7 @@ function paintSpot(x,y,clr,rad,mode){
         ctx.fillStyle = clr;
         ctx.globalAlpha = 0.85;
         ctx.beginPath();
-        ctx.arc(x,y,MAth.max(1.5,rad*0.35),0,Math.PI*2);
+        ctx.arc(x,y,Math.max(1.5,rad*0.35),0,Math.PI*2);
         ctx.fill();
         ctx.restore();
         return;
@@ -252,7 +252,7 @@ function drawSeg(p1,p2){
 
 
 
-    for (let i=0; i<stps; i++){
+    for (let i=0; i<=stps; i++){
         const t = i/stps;
         paintSpot(p1.x+dx*t, p1.y+dy*t, curClr, brshSz, actvBrsh);
     }
@@ -292,8 +292,8 @@ drawCanvs.addEventListener("pointercancel", stopDraw);
 
 
 function updAscii(){
-    const cols = Number(colNum.value);
-    colNum.textContent
+    const cols = Number(colRng.value);
+    colNum.textContent = cols;
     const ramp=chrStyle.value;
     const rows = Math.max(12,Math.round(drawCanvs.height/drawCanvs.width*cols*0.5));
     const px =ctx.getImageData(0,0,drawCanvs.width,drawCanvs.height).data;
@@ -301,10 +301,31 @@ function updAscii(){
 
 
     let out = "";
+for(let r=0; r<rows;r++){
+    const sy=Math.floor((r/rows)*drawCanvs.height);
+    for (let c=0; c<cols;c++){
+        const sx = Math.floor((c/cols)*drawCanvs.width);
+
+const i=(sy*drawCanvs.width + sx)*4;
+const br =  (0.299*px[i]+0.587*px[i+1]+0.114*px[i+2])/255;
+const idx = Math.min(ramp.length-1, Math.floor(br* ramp.length));
+
+out += ramp[idx];
+}
+out += "\n";
+}
+
+lastestAsc = out;
+ascMirror.textContent = out;}
+
+colRng.addEventListener("input", updAscii);
+chrStyle.addEventListener("change", updAscii);
 
 
-
-
+function flashSts(msg){
+    stsLbl.textContent = msg;
+    setTimeout(()=> { stsLbl.textContent 
+        = "Immitates ur strokes as u draww"; }, 2000);
 
 
 
@@ -313,5 +334,52 @@ function updAscii(){
 
     
 }
+ btnCpy.addEventListener("click", async ()=>{
+    await navigator.clipboard.writeText(lastestAsc);
+    flashSts("Copied to clipboard!");
+ });
+ 
+ btnSvg.addEventListener("click", ()=>{
+    const lines= latestAsc.split("\n").filter((l,i,a)=> i<a.length-1||l.length>0);
+    const fz=11;
+    const lh=13;
+    const cw=6.65;
+    const w = Math.ceil((lines[0]?.length||1)*cw+32);
+    const h = Math.ceil(lines.length*lh+32);
+    const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 
 
+
+
+
+const tEls=lines
+.map((ln,idx)=> `<text x="16" y="${24+idx*lh}" xml:space="preserve">${esc(ln)}</text>`)
+.join("\n");
+
+const svgStr =`<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+<rect width="100%" height="100%" fill="${curBg}"/>
+<g font-family="JetBrains Mono, monospace" font-size="${fz}" fill="#f4e7d5">
+${tEls}
+</g>
+</svg>`;
+
+
+
+
+
+
+
+const b = new Blob([svgStr], {type:"image/svg+xml;charset=UTF-8"});
+const u = URL.createObjectURL(b);
+const a = document.createElement("a");
+a.href = u;
+a.download = "draw-a-sky.svg";
+a.click();
+URL.revokeObjectURL(u);
+flashSts("Saved draw-a-sky.svg!");
+}
+
+
+
+ )
