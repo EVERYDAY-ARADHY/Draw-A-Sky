@@ -75,7 +75,7 @@ align-items: center;
 }
 
 .top-actns{ display:flex;
-fap:8px;
+gap:8px;
 }
 
 .stch-btn, .stch-mini {
@@ -284,7 +284,81 @@ clr-chip.on { outline: 2px solid var(--chlk);
     outline:1px dashed var(--stch-ln);
     outline-offset: -3px;
 
-   paddinng: 4px 9px;
+   padding: 4px 9px;
     font-size: 0.881rem;
 }
+
+.stch-mini.active {
+    background: var(--chlk);
+    color: var(--ink-blk);
+    outline-color: var(--ink-blk);
+}
+
+
+.sz-dot {
+    width: 29px;
+    height: 29px;
+    background: var(--frm-bg);
+    border: 1.5px solid var(--chlk);
+    border-radius: 4px;
+    box-shadow: 2px 2px 0px var(--ink-blk);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+}
+
+
+.sz-dot i {
+    background: var(--chlk);
+    border-radius: 50%;
+    display: block;
+}
+
+
+.sz-dot.active {
+    background: var(--mnt-clr);
+}
+.sz-dot.active i {
+    background: var(--ink-blk);
+}
+
+
+
+
+
+
+/*ascii plate*/
+
+
+
+.asc-frame {
+    user-select: none;
+    overflow: auto;}
+
+
+    #asc-mirror {
+        margin: 0;
+        font-family: var(--f-mn);
+        font-size: 7.5px;
+        line-height: 1.05;
+        color: var(--chlk);
+        white-space: pre;
+        pointer-events: none;
+    }
+
+
+
+
+
+    .card-btm {
+
+        font-family: var(--f-mn);
+        font-size: 0.75rem;
+        color: var(--mnt-clr);
+        min-height: 16px;
+
+    }
+
 
