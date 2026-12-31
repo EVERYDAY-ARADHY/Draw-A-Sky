@@ -1,15 +1,36 @@
+
+@font-face {
+    font-family: Gohu Font;
+    src: url("./fonts/GohuFont11NerdFont-Regular.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+
+}
+
+
+
+@font-face {
+    font-family: Gohu Thin;
+    src: url("./fonts/GohuFont14NerdFont-Regular.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+
+}
+
 :root {
     --bg-clr: #08090b;
     --crd-bg: #111419;
-    -frm-bg: #060709;
+    --frm-bg: #060709;
     --chlk: #f4e7d5;
     --mutd: #98a0ae;
     --ink-blk: #020203;
     --stch-ln: rgba(244,231,213,0.35);
     --mnt-clr: #83c596;
     --rd-clr: #e56b6f;
-    --f-skch: "Architects Daughter",cursive,sans-serif;
-    --f-mn: "JetBrains Mono",monospace;
+    --f-skch: "Gohu Font",cursive,sans-serif;
+    --f-mn: "Gohu Thin",monospace;
 }
 
 * {
@@ -68,8 +89,8 @@ align-items: center;
     font-size: 1.7rem
 }
 .tag-pill{
-    font-family: var(--f-mn);
-    font-size: 0.78rem;
+    font-family:"Gohu Thin", var(--f-mn);
+    font-size: 0.83rem;
     color: var(--mutd);
 
 }
@@ -79,7 +100,7 @@ gap:8px;
 }
 
 .stch-btn, .stch-mini {
-    font-family: var(--f-sktch);
+    font-family: var(--f-skch);
     font-size:0.95rem;
     padding: 5px 12px;
     background: #d87a4a;
@@ -97,7 +118,7 @@ gap:8px;
 .stch-btn.mint {background: var(--mnt-clr);}
 .stch-btn.red {background: var(--rd-clr);}
 
-.stch-bten:active, .stch-btn:active {
+ .stch-btn:active {
     transform: translate(1px, 1px);
 box-shadow: 1px 1px 0px var(--ink-blk);
 }
@@ -248,7 +269,7 @@ box-shadow: 1px 1px 0px var(--ink-blk);
 
 
 
-clr-chip.on { outline: 2px solid var(--chlk);
+.clr-chip.on { outline: 2px solid var(--chlk);
     outline-offset: 1px;
 }
 
@@ -352,7 +373,7 @@ clr-chip.on { outline: 2px solid var(--chlk);
 
         font-family: var(--f-mn);
         font-size: 7.5px;
-        letter-spacing: 0.2em;
+        letter-spacing: 0.03em;
         line-height: 1.05;
         color: var(--chlk);
         white-space: pre;

@@ -17,7 +17,7 @@
  const brPencil = document.getElementById("br-pencil");
  const brEraser = document.getElementById("br-eraser");
  const brChalk = document.getElementById("br-chalk");
- const sxDots = document.querySelectorAll(" .sz-dot");
+ const sxDots = document.querySelectorAll(".sz-dot");
  const btnUndo = document.getElementById("btn-undo");
  const btnClr = document.getElementById("btn-clr");
 
@@ -50,6 +50,8 @@
 
 
  let lastestAsc= "";
+ let clrAscRows=[];
+
 
  function clrSky(save=false){if (save) pushHist(); 
 ctx.fillStyle = curBg;
@@ -292,6 +294,7 @@ drawCanvs.addEventListener("pointercancel", stopDraw);
 
 
 function updAscii(){
+   
     const cols = Number(colRng.value);
     colNum.textContent = cols;
     const ramp=chrStyle.value;
@@ -300,31 +303,59 @@ function updAscii(){
 
 
 
+
+
     let out = "";
+    const rowData=[];
+    const fragH = document.createDocumentFragment();
+
+
 for(let r=0; r<rows;r++){
     const sy=Math.floor((r/rows)*drawCanvs.height);
+    const curRow=[];
     for (let c=0; c<cols;c++){
         const sx = Math.floor((c/cols)*drawCanvs.width);
+        const i=(sy*drawCanvs.width + sx)*4;
+        const red = px[i];
+        const green = px[i+1];
+        const blu = px[i+2];
+        const brightness = (0.299*red + 0.587*green + 0.114*blu)/255;
+        const idx = Math.min(ramp.length-1, Math.floor(brightness*ramp.length));
+        const ch = ramp[idx];
 
-const i=(sy*drawCanvs.width + sx)*4;
-const br =  (0.299*px[i]+0.587*px[i+1]+0.114*px[i+2])/255;
-const idx = Math.min(ramp.length-1, Math.floor(br* ramp.length));
 
-out += ramp[idx];
-}
-out += "\n";
+        out += ch;
+        curRow.push({ch, r: red, g: green, b: blu});
+
+
+
+
+        const spn = document.createElement("span");
+        spn.style.color = `rgb(${red},${green},${blu})`;
+        spn.textContent = ch;
+        fragH.appendChild(spn);
+    
+    
+    }
+
+    out += "\n";
+    rowData.push(curRow);
+    fragH.appendChild(document.createElement("br"));
 }
 
 const fz = Math.max(7, Math.min(14, Math.round(780 / cols)));
   ascMirror.style.fontSize = fz + "px";
 
 lastestAsc = out;
-ascMirror.textContent = out;}
+clrAscRows= rowData;
+ascMirror.replaceChildren(fragH);
 
-colRng.addEventListener("input", updAscii);
-chrStyle.addEventListener("change", updAscii);
+ 
+}
+ colRng.addEventListener("input", updAscii);
+    chrStyle.addEventListener("input", updAscii);
 
-
+    
 function flashSts(msg){
     stsLbl.textContent = msg;
     setTimeout(()=> { stsLbl.textContent 
@@ -343,34 +374,29 @@ function flashSts(msg){
  });
  
  btnSvg.addEventListener("click", ()=>{
-    const lines= latestAsc.split("\n").filter((l,i,a)=> i<a.length-1||l.length>0);
-    const fz=11;
-    const lh=13;
-    const cw=6.65;
-    const w = Math.ceil((lines[0]?.length||1)*cw+32);
-    const h = Math.ceil(lines.length*lh+32);
-    const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    const fz = 11;
+    const lh = 13;
+    const cw = 6.65;
+    const maxCols=  clrAscRows[0]?.length||1;
+    const w = Math.ceil(maxCols*cw+32);
+    const h = Math.ceil(clrAscRows.length*lh+32);
+    const esc = s=> s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 
 
-
-
-
-const tEls=lines
-.map((ln,idx)=> `<text x="16" y="${24+idx*lh}" xml:space="preserve">${esc(ln)}</text>`)
-.join("\n");
-
-const svgStr =`<?xml version="1.0" encoding="UTF-8"?>
+    const tEls = clrAscRows.map((cells,idx)=> {
+        const tspans=cells
+        .map(cell=> `<tspan fill="rgb(${cell.r},${cell.g},${cell.b})" >${esc(cell.ch)}</tspan>`)
+        .join("");
+        return `<text x="16" y="${24+idx*lh}" xml:space="preserve">${tspans}</text>`;
+    }).join("\n");
+    
+    const svgStr = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
 <rect width="100%" height="100%" fill="${curBg}"/>
-<g font-family="JetBrains Mono, monospace" font-size="${fz}" fill="#f4e7d5">
+<g font-family="Gohu Thin, JetBrains Mono, monospace" font-size="${fz}">
 ${tEls}
 </g>
 </svg>`;
-
-
-
-
-
 
 
 const b = new Blob([svgStr], {type:"image/svg+xml;charset=UTF-8"});
@@ -381,8 +407,4 @@ a.download = "draw-a-sky.svg";
 a.click();
 URL.revokeObjectURL(u);
 flashSts("Saved draw-a-sky.svg!");
-}
-
-
-
- )
+});
