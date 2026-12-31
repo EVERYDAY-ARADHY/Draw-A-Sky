@@ -295,7 +295,7 @@ function updAscii(){
     const cols = Number(colRng.value);
     colNum.textContent = cols;
     const ramp=chrStyle.value;
-    const rows = Math.max(12,Math.round(drawCanvs.height/drawCanvs.width*cols*0.5));
+    const rows = Math.max(12,Math.round(drawCanvs.height/drawCanvs.width*cols*0.65));
     const px =ctx.getImageData(0,0,drawCanvs.width,drawCanvs.height).data;
 
 
@@ -314,6 +314,9 @@ out += ramp[idx];
 }
 out += "\n";
 }
+
+const fz = Math.max(7, Math.min(14, Math.round(780 / cols)));
+  ascMirror.style.fontSize = fz + "px";
 
 lastestAsc = out;
 ascMirror.textContent = out;}

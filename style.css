@@ -333,15 +333,26 @@ clr-chip.on { outline: 2px solid var(--chlk);
 
 
 
-.asc-frame {
-    user-select: none;
+.asc-frame {border-radius: 5px;
+    padding: 4px;
+    flex: 1;
+    display: block;
+    min-height: 390px;
+
+    background: var(--frm-bg);
+    border: 2px solid var(--chlk);
+
+  
     overflow: auto;}
 
 
     #asc-mirror {
         margin: 0;
+        width: 100%;
+
         font-family: var(--f-mn);
         font-size: 7.5px;
+        letter-spacing: 0.2em;
         line-height: 1.05;
         color: var(--chlk);
         white-space: pre;
