@@ -65,6 +65,7 @@ padding:16px;}
 
 
 .top-bar {
+    filter: url(#wobble);
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -144,6 +145,7 @@ box-shadow: 1px 1px 0px var(--ink-blk);
 }
 
 .sktch-card {
+    filter: url(#wobble);
     background: var(--crd-bg);
     border: 2.5px solid var(--chlk);
     border-radius: 6px;
@@ -166,7 +168,7 @@ box-shadow: 1px 1px 0px var(--ink-blk);
 
 
 
-.card-badge {
+.card-badge {filter: url(#crayon);
     font-family: var(--f-mn);
     font-size: 0.75rem; font-weight: 600;
     padding: 3px 8px;
@@ -185,6 +187,7 @@ box-shadow: 1px 1px 0px var(--ink-blk);
 
 
 .bg-opts, .asc-ctrls {
+    filter: url(#wobble);
     display: flex;
     align-items: center;
     font-family: var(--f-mn);
@@ -214,6 +217,7 @@ box-shadow: 1px 1px 0px var(--ink-blk);
 
 
 .canvs-frame, .asc-frame {
+    filter: url(#wobble);
     background: var(--frm-bg);
     border: 2px solid var(--chlk);
     border-radius: 5px;
@@ -248,6 +252,7 @@ box-shadow: 1px 1px 0px var(--ink-blk);
 
 .cur-swch { width: 32px;
     height: 32px;
+    filter: url(#crayon);
     border-radius: 4px;
     border: 2px solid var(--chlk);
     box-shadow: 2px 2px 0px var(--ink-blk);
@@ -304,7 +309,7 @@ box-shadow: 1px 1px 0px var(--ink-blk);
     border-color:var(--chlk);
     outline:1px dashed var(--stch-ln);
     outline-offset: -3px;
-
+filter: url(#crayon);
    padding: 4px 9px;
     font-size: 0.881rem;
 }
@@ -316,7 +321,7 @@ box-shadow: 1px 1px 0px var(--ink-blk);
 }
 
 
-.sz-dot {
+.sz-dot {filter: url(#crayon);
     width: 29px;
     height: 29px;
     background: var(--frm-bg);
@@ -331,17 +336,17 @@ box-shadow: 1px 1px 0px var(--ink-blk);
 }
 
 
-.sz-dot i {
+.sz-dot i {filter: url(#crayon);
     background: var(--chlk);
     border-radius: 50%;
     display: block;
 }
 
 
-.sz-dot.active {
+.sz-dot.active {filter: url(#crayon);
     background: var(--mnt-clr);
 }
-.sz-dot.active i {
+.sz-dot.active i {filter: url(#crayon);
     background: var(--ink-blk);
 }
 

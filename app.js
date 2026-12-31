@@ -206,7 +206,7 @@ function paintSpot(x,y,clr,rad,mode){
 
     if (mode==="pencil") {
         ctx.fillStyle = clr;
-        ctx.globalAlpha = 0.85;
+        ctx.globalAlpha = 0.88;
         ctx.beginPath();
         ctx.arc(x,y,Math.max(1.5,rad*0.35),0,Math.PI*2);
         ctx.fill();
@@ -219,9 +219,26 @@ function paintSpot(x,y,clr,rad,mode){
 
 
     ctx.fillStyle = mode==="eraser"? curBg: clr;
-    const mult = mode==="chalk"? 3.4: mode==="eraser"? 2.4:2.1;
-    const sprd =mode  ==="chalk"? rad*1.25:rad;
-    const cnt=Math.floor(rad*mult);
+
+    if (mode==="chalk") {
+        const dabs = Math.max(4,Math.floor(rad*1.2));
+        for (let i=0; i<dabs; i++){
+            const a = Math.random()*Math.PI*2;
+            const dst = Math.sqrt(Math.random())*(rad*1.1);
+            const px = x + Math.cos(a)*dst;
+            const py = y + Math.sin(a)*dst;
+            const sz = 1.5 + Math.random()*2.2;
+            ctx.globalAlpha = 0.12+Math.random()*0.22;
+            ctx.fillRect(px,py,sz,sz);
+        }
+
+        ctx.restore();
+        return;
+    }
+
+    const mult = mode==="eraser" ? 2.2:1.4;
+    const sprd = mode ==="eraser" ? rad*0.9: rad*0.85;
+    const cnt = Math.max(3, Math.floor(rad*mult));
 
 
     for (let i=0; i<cnt; i++){
@@ -229,14 +246,12 @@ function paintSpot(x,y,clr,rad,mode){
         const dst = Math.sqrt(Math.random())*sprd;
         const px = x + Math.cos(a)*dst;
         const py = y + Math.sin(a)*dst;
-       
-
-        const sz=mode ==="crayon"? (Math.random()<0.65 ?2:3): (Math.random()<0.75 ?1.2:2.1);
+        const sz=mode==="crayon"? (Math.random()<0.6? 2:3): 2.5;
 
 
 
 
-        ctx.globalAlpha = mode==="eraser"? 0.92: (mode==="chalk"? 0.14+Math.random()*0.45:0.32+Math.random()*0.58);
+        ctx.globalAlpha = mode==="eraser"? 0.95: (0.35+Math.random() *0.45);
     ctx.fillRect(px,py,sz,sz);
 }
 
@@ -302,8 +317,7 @@ function updAscii(){
     const px =ctx.getImageData(0,0,drawCanvs.width,drawCanvs.height).data;
 
 
-
-
+ 
 
     let out = "";
     const rowData=[];
